@@ -1,6 +1,7 @@
-from PPM_interface import PPM_Interface
 import warnings
-from pyqtgraph.Qt import QtGui, QtWidgets
+#from pyqtgraph.Qt import QtGui, QtWidgets
+from PyQt5.QtWidgets import QApplication
+from PyQt5.QtCore import Qt, QCoreApplication
 import sys
 import argparse
 
@@ -17,7 +18,11 @@ if __name__ == '__main__':
     warnings.filterwarnings('ignore', '.*output shape of zoom.*')
 
     qt_args = sys.argv[:1] + unparsed_args
-    app = QtWidgets.QApplication(qt_args)
+    #QCoreApplication.setAttribute(Qt.AA_ShareOpenGLContexts)
+    app = QApplication(qt_args)
+
+    from PPM_interface import PPM_Interface
+
     thisapp = PPM_Interface(args=parsed_args)
     thisapp.show()
     sys.exit(app.exec_())
